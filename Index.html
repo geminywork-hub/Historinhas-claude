@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Historinhas com Claude — Renda Extra com IA</title>
+  <style>
+    :root {
+      --bg: #090b10;
+      --card: #121622;
+      --accent: #facc15;
+      --accent-hover: #fde047;
+      --cyan: #22d3ee;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 96px;
+      background-image: radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.14), transparent 45%);
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 20px 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid var(--danger);
+      color: #fca5a5;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.03); opacity: 0.85; }
+    }
+
+    h1 {
+      font-size: 32px;
+      line-height: 1.15;
+      font-weight: 900;
+      margin-bottom: 14px;
+      letter-spacing: -0.5px;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 24px;
+    }
+
+    .sub strong {
+      color: var(--text);
+    }
+
+    .cta-btn {
+      display: block;
+      width: 100%;
+      background: var(--accent);
+      color: #090b10;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 18px;
+      text-transform: uppercase;
+      padding: 18px 20px;
+      border-radius: 14px;
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.35);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .cta-btn:active {
+      transform: scale(0.98);
+      background: var(--accent-hover);
+    }
+
+    .secure-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 19px;
+      margin-bottom: 12px;
+      color: var(--cyan);
+    }
+
+    .list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 15px;
+    }
+
+    .list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .price-box {
+      text-align: center;
+      background: linear-gradient(180deg, rgba(250, 204, 21, 0.12), rgba(18, 22, 34, 1));
+      border: 2px solid var(--accent);
+      border-radius: 18px;
+      padding: 24px 18px;
+      margin: 24px 0;
+    }
+
+    .price-label {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .price {
+      font-size: 44px;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .price-sub {
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 28px;
+      padding-bottom: 12px;
+    }
+
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(9, 11, 16, 0.94);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 99;
+    }
+
+    .sticky-price {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+
+    .sticky-price strong {
+      display: block;
+      font-size: 20px;
+      color: var(--accent);
+    }
+
+    .sticky-btn {
+      flex: 1;
+      max-width: 240px;
+      background: var(--accent);
+      color: #090b10;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 14px;
+      text-transform: uppercase;
+      padding: 13px 14px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div style="text-align: center;">
+      <div class="badge">⚡ Oportunidade do Momento</div>
+    </div>
+
+    <h1>Cansado de pegar ônibus e <span>contar moeda</span> no fim do mês?</h1>
+
+    <p class="sub">
+      Enquanto muita gente reclama da rotina, pessoas comuns estão usando <strong>Inteligência Artificial (Claude)</strong> para criar historinhas e animações pelo celular ou computador — e transformar isso em uma nova fonte de renda.
+    </p>
+
+    <a href="https://go.hotmart.com/P109292204V" class="cta-btn">Quero Começar Agora →</a>
+    <div class="secure-note">🔒 Compra segura pela Hotmart • Acesso imediato</div>
+
+    <div class="card">
+      <h2>O que você vai aprender na prática:</h2>
+      <ul class="list">
+        <li><span>✅</span> <span><strong>Do zero à produção:</strong> como criar historinhas animadas usando o Claude mesmo sem experiência.</span></li>
+        <li><span>✅</span> <span><strong>Sem precisar aparecer:</strong> crie vídeos criativos e conte histórias com IA direto do seu celular ou PC.</span></li>
+        <li><span>✅</span> <span><strong>Assunto mais falado do momento:</strong> saia na frente enquanto o mercado de animações com IA está só começando.</span></li>
+        <li><span>✅</span> <span><strong>Passo a passo direto ao ponto:</strong> sem enrolação, feito para você aplicar rápido no seu tempo livre.</span></li>
+      </ul>
+    </div>
+
+    <div class="price-box">
+      <div class="price-label">Acesso ao curso completo por apenas</div>
+      <div class="price">R$ 34,90</div>
+      <div class="price-sub">Menos que um lanche para aprender a habilidade do futuro.</div>
+      <a href="https://go.hotmart.com/P109292204V" class="cta-btn">Garantir Minha Vaga</a>
+    </div>
+
+    <div class="footer">
+      Produto hospedado e processado com segurança pela Hotmart.<br />
+      Os resultados podem variar de acordo com a dedicação e aplicação de cada aluno.
+    </div>
+  </div>
+
+  <div class="sticky-bar">
+    <div class="sticky-price">
+      Acesso imediato
+      <strong>R$ 34,90</strong>
+    </div>
+    <a href="https://go.hotmart.com/P109292204V" class="sticky-btn">Quero Começar →</a>
+  </div>
+</body>
+</html>
